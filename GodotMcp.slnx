@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/GodotMcp/GodotMcp.csproj" />
+  <Project Path="tests/GodotMcp.Tests/GodotMcp.Tests.csproj" />
+</Solution>

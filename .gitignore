@@ -1,0 +1,10 @@
+.scratch/
+artifacts/
+bin/
+obj/
+TestResults/
+.vs/
+.godot/
+/sample/addons/godot_mcp/
+*.user
+*.suo

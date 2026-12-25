@@ -1,0 +1,409 @@
+[gd_scene format=3]
+
+[sub_resource type="Gradient" id="Gradient_Sky"]
+offsets = PackedFloat32Array(0, 0.49, 0.82, 1)
+colors = PackedColorArray(0.051, 0.0941, 0.2392, 1, 0.1569, 0.3255, 0.5137, 1, 0.6706, 0.4471, 0.5765, 1, 1, 0.698, 0.4706, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_Sky"]
+gradient = SubResource("Gradient_Sky")
+width = 960
+height = 330
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_Water"]
+offsets = PackedFloat32Array(0, 0.42, 1)
+colors = PackedColorArray(0.1961, 0.3882, 0.5333, 1, 0.1098, 0.2588, 0.4078, 1, 0.0627, 0.1176, 0.2392, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_Water"]
+gradient = SubResource("Gradient_Water")
+width = 960
+height = 214
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_Glow"]
+offsets = PackedFloat32Array(0, 0.37, 1)
+colors = PackedColorArray(1, 0.7765, 0.5176, 0.8, 1, 0.7765, 0.5176, 0.22, 1, 0.7765, 0.5176, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_Glow"]
+gradient = SubResource("Gradient_Glow")
+width = 260
+height = 260
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="SignalBay" type="Node2D"]
+
+[node name="Sky" type="Node2D" parent="."]
+
+[node name="Twilight" type="Sprite2D" parent="Sky"]
+position = Vector2(480, 165)
+texture = SubResource("GradientTexture2D_Sky")
+
+[node name="Stars" type="Node2D" parent="Sky"]
+
+[node name="Polaris" type="Polygon2D" parent="Sky/Stars"]
+position = Vector2(112, 67)
+color = Color(1, 0.9804, 0.8549, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -6.75, 1.1, -1.1, 5, 0, 1.1, 1.1, 0, 6.75, -1.1, 1.1, -5, 0, -1.1, -1.1)
+
+[node name="Altair" type="Polygon2D" parent="Sky/Stars"]
+position = Vector2(183, 115)
+color = Color(1, 0.9804, 0.8549, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -2.7, 0.44, -0.44, 2, 0, 0.44, 0.44, 0, 2.7, -0.44, 0.44, -2, 0, -0.44, -0.44)
+
+[node name="Deneb" type="Polygon2D" parent="Sky/Stars"]
+position = Vector2(452, 83)
+color = Color(1, 0.9804, 0.8549, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -5.4, 0.88, -0.88, 4, 0, 0.88, 0.88, 0, 5.4, -0.88, 0.88, -4, 0, -0.88, -0.88)
+
+[node name="Vega" type="Polygon2D" parent="Sky/Stars"]
+position = Vector2(559, 34)
+color = Color(1, 0.9804, 0.8549, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -2.7, 0.44, -0.44, 2, 0, 0.44, 0.44, 0, 2.7, -0.44, 0.44, -2, 0, -0.44, -0.44)
+
+[node name="Capella" type="Polygon2D" parent="Sky/Stars"]
+position = Vector2(914, 82)
+color = Color(1, 0.9804, 0.8549, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -4.050000000000001, 0.66, -0.66, 3, 0, 0.66, 0.66, 0, 4.050000000000001, -0.66, 0.66, -3, 0, -0.66, -0.66)
+
+[node name="Sirius" type="Polygon2D" parent="Sky/Stars"]
+position = Vector2(390, 34)
+color = Color(1, 0.9804, 0.8549, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -2.7, 0.44, -0.44, 2, 0, 0.44, 0.44, 0, 2.7, -0.44, 0.44, -2, 0, -0.44, -0.44)
+
+[node name="Arcturus" type="Polygon2D" parent="Sky/Stars"]
+position = Vector2(64, 172)
+color = Color(1, 0.9804, 0.8549, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -4.050000000000001, 0.66, -0.66, 3, 0, 0.66, 0.66, 0, 4.050000000000001, -0.66, 0.66, -3, 0, -0.66, -0.66)
+
+[node name="Rigel" type="Polygon2D" parent="Sky/Stars"]
+position = Vector2(626, 97)
+color = Color(1, 0.9804, 0.8549, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -2.7, 0.44, -0.44, 2, 0, 0.44, 0.44, 0, 2.7, -0.44, 0.44, -2, 0, -0.44, -0.44)
+
+[node name="Mira" type="Polygon2D" parent="Sky/Stars"]
+position = Vector2(248, 40)
+color = Color(1, 0.9804, 0.8549, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -2.7, 0.44, -0.44, 2, 0, 0.44, 0.44, 0, 2.7, -0.44, 0.44, -2, 0, -0.44, -0.44)
+
+[node name="Antares" type="Polygon2D" parent="Sky/Stars"]
+position = Vector2(823, 34)
+color = Color(1, 0.9804, 0.8549, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -2.7, 0.44, -0.44, 2, 0, 0.44, 0.44, 0, 2.7, -0.44, 0.44, -2, 0, -0.44, -0.44)
+
+[node name="Aster" type="Polygon2D" parent="Sky/Stars"]
+position = Vector2(492, 190)
+color = Color(1, 0.9804, 0.8549, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -2.7, 0.44, -0.44, 2, 0, 0.44, 0.44, 0, 2.7, -0.44, 0.44, -2, 0, -0.44, -0.44)
+
+[node name="Halo" type="Sprite2D" parent="Sky"]
+position = Vector2(745, 122)
+texture = SubResource("GradientTexture2D_Glow")
+
+[node name="Moon" type="Polygon2D" parent="Sky"]
+position = Vector2(745, 122)
+color = Color(1, 0.9569, 0.8078, 1)
+antialiased = true
+polygon = PackedVector2Array(44, 0, 43.62, 5.74, 42.5, 11.39, 40.65, 16.84, 38.11, 22, 34.91, 26.79, 31.11, 31.11, 26.79, 34.91, 22, 38.11, 16.84, 40.65, 11.39, 42.5, 5.74, 43.62, 0, 44, -5.74, 43.62, -11.39, 42.5, -16.84, 40.65, -22, 38.11, -26.79, 34.91, -31.11, 31.11, -34.91, 26.79, -38.11, 22, -40.65, 16.84, -42.5, 11.39, -43.62, 5.74, -44, 0, -43.62, -5.74, -42.5, -11.39, -40.65, -16.84, -38.11, -22, -34.91, -26.79, -31.11, -31.11, -26.79, -34.91, -22, -38.11, -16.84, -40.65, -11.39, -42.5, -5.74, -43.62, 0, -44, 5.74, -43.62, 11.39, -42.5, 16.84, -40.65, 22, -38.11, 26.79, -34.91, 31.11, -31.11, 34.91, -26.79, 38.11, -22, 40.65, -16.84, 42.5, -11.39, 43.62, -5.74)
+
+[node name="CloudBank" type="Polygon2D" parent="Sky"]
+color = Color(0.9804, 0.7765, 0.7255, 0.49)
+antialiased = true
+polygon = PackedVector2Array(528, 157, 619, 151, 683, 152, 711, 147, 759, 151, 829, 154, 775, 157, 655, 158)
+
+[node name="HighCloud" type="Polygon2D" parent="Sky"]
+color = Color(0.9373, 0.6784, 0.7569, 0.48)
+antialiased = true
+polygon = PackedVector2Array(70, 230, 124, 226, 149, 220, 168, 222, 189, 228, 244, 230)
+
+[node name="Horizon" type="Node2D" parent="."]
+
+[node name="OuterIslands" type="Polygon2D" parent="Horizon"]
+color = Color(0.3843, 0.3137, 0.4706, 1)
+antialiased = true
+polygon = PackedVector2Array(0, 291, 85, 268, 131, 272, 153, 283, 248, 283, 314, 313, 413, 306, 436, 297, 504, 283, 529, 287, 551, 281, 602, 298, 659, 320, 723, 319, 781, 299, 808, 295, 848, 274, 912, 271, 960, 253, 960, 332, 0, 332)
+
+[node name="Cape" type="Polygon2D" parent="Horizon"]
+color = Color(0.2196, 0.2392, 0.4, 1)
+antialiased = true
+polygon = PackedVector2Array(0, 301, 143, 289, 203, 312, 395, 324, 414, 320, 449, 316, 486, 320, 529, 312, 553, 312, 587, 304, 644, 315, 688, 326, 750, 326, 829, 308, 897, 283, 960, 279, 960, 332, 0, 332)
+
+[node name="Point" type="Polygon2D" parent="Horizon"]
+color = Color(0.1333, 0.1843, 0.3176, 1)
+antialiased = true
+polygon = PackedVector2Array(793, 327, 831, 320, 866, 318, 904, 305, 960, 299, 960, 332, 793, 332)
+
+[node name="Sea" type="Node2D" parent="."]
+
+[node name="Water" type="Sprite2D" parent="Sea"]
+position = Vector2(480, 433)
+texture = SubResource("GradientTexture2D_Water")
+
+[node name="Moonlight" type="Node2D" parent="Sea"]
+position = Vector2(745, 326)
+
+[node name="Glimmer1" type="Polygon2D" parent="Sea/Moonlight"]
+position = Vector2(-4, 3)
+color = Color(1, 0.749, 0.6078, 0.939)
+antialiased = true
+polygon = PackedVector2Array(-44, 0, 0, -1.7, 44, 0, 8.8, 1.3, -36.96, 1)
+
+[node name="Glimmer2" type="Polygon2D" parent="Sea/Moonlight"]
+position = Vector2(4, 9)
+color = Color(1, 0.749, 0.6078, 0.878)
+antialiased = true
+polygon = PackedVector2Array(-65, 0, 0, -1.7, 65, 0, 13, 1.3, -54.6, 1)
+
+[node name="Glimmer3" type="Polygon2D" parent="Sea/Moonlight"]
+position = Vector2(-2, 15)
+color = Color(1, 0.9451, 0.7451, 0.817)
+antialiased = true
+polygon = PackedVector2Array(-32, 0, 0, -1.7, 32, 0, 6.4, 1.3, -26.88, 1)
+
+[node name="Glimmer4" type="Polygon2D" parent="Sea/Moonlight"]
+position = Vector2(-7, 24)
+color = Color(1, 0.749, 0.6078, 0.756)
+antialiased = true
+polygon = PackedVector2Array(-49, 0, 0, -1.7, 49, 0, 9.8, 1.3, -41.16, 1)
+
+[node name="Glimmer5" type="Polygon2D" parent="Sea/Moonlight"]
+position = Vector2(3, 30)
+color = Color(1, 0.749, 0.6078, 0.695)
+antialiased = true
+polygon = PackedVector2Array(-19, 0, 0, -1.7, 19, 0, 3.8000000000000003, 1.3, -15.959999999999999, 1)
+
+[node name="Glimmer6" type="Polygon2D" parent="Sea/Moonlight"]
+position = Vector2(8, 42)
+color = Color(1, 0.9451, 0.7451, 0.634)
+antialiased = true
+polygon = PackedVector2Array(-37, 0, 0, -1.7, 37, 0, 7.4, 1.3, -31.08, 1)
+
+[node name="Glimmer7" type="Polygon2D" parent="Sea/Moonlight"]
+position = Vector2(-10, 53)
+color = Color(1, 0.749, 0.6078, 0.573)
+antialiased = true
+polygon = PackedVector2Array(-52, 0, 0, -1.7, 52, 0, 10.4, 1.3, -43.68, 1)
+
+[node name="Glimmer8" type="Polygon2D" parent="Sea/Moonlight"]
+position = Vector2(-2, 60)
+color = Color(1, 0.749, 0.6078, 0.512)
+antialiased = true
+polygon = PackedVector2Array(-8, 0, 0, -1.7, 8, 0, 1.6, 1.3, -6.72, 1)
+
+[node name="Glimmer9" type="Polygon2D" parent="Sea/Moonlight"]
+position = Vector2(4, 73)
+color = Color(1, 0.9451, 0.7451, 0.451)
+antialiased = true
+polygon = PackedVector2Array(-28, 0, 0, -1.7, 28, 0, 5.6000000000000005, 1.3, -23.52, 1)
+
+[node name="Glimmer10" type="Polygon2D" parent="Sea/Moonlight"]
+position = Vector2(8, 90)
+color = Color(1, 0.749, 0.6078, 0.39)
+antialiased = true
+polygon = PackedVector2Array(-18, 0, 0, -1.7, 18, 0, 3.6, 1.3, -15.12, 1)
+
+[node name="Glimmer11" type="Polygon2D" parent="Sea/Moonlight"]
+position = Vector2(-6, 101)
+color = Color(1, 0.749, 0.6078, 0.329)
+antialiased = true
+polygon = PackedVector2Array(-39, 0, 0, -1.7, 39, 0, 7.800000000000001, 1.3, -32.76, 1)
+
+[node name="Glimmer12" type="Polygon2D" parent="Sea/Moonlight"]
+position = Vector2(9, 123)
+color = Color(1, 0.9451, 0.7451, 0.268)
+antialiased = true
+polygon = PackedVector2Array(-23, 0, 0, -1.7, 23, 0, 4.6000000000000005, 1.3, -19.32, 1)
+
+[node name="Surf" type="Polygon2D" parent="Sea"]
+color = Color(0.4745, 0.6314, 0.6941, 1)
+antialiased = true
+polygon = PackedVector2Array(348, 375, 441, 372, 500, 374, 480, 376, 529, 377, 430, 379, 328, 378)
+
+[node name="Shoal" type="Polygon2D" parent="Sea"]
+color = Color(0.1529, 0.1922, 0.298, 1)
+antialiased = true
+polygon = PackedVector2Array(585, 392, 601, 388, 608, 381, 622, 379, 636, 388, 647, 391)
+
+[node name="Ripple" type="Polygon2D" parent="Sea"]
+color = Color(0.3961, 0.5804, 0.6784, 1)
+antialiased = true
+polygon = PackedVector2Array(526, 394, 621, 391, 677, 394, 646, 395, 556, 395)
+
+[node name="Swash" type="Polygon2D" parent="Sea"]
+color = Color(0.2588, 0.4235, 0.5529, 1)
+antialiased = true
+polygon = PackedVector2Array(393, 445, 526, 442, 509, 445, 572, 446, 459, 448)
+
+[node name="Bluff" type="Node2D" parent="."]
+
+[node name="Promontory" type="Polygon2D" parent="Bluff"]
+color = Color(0.0784, 0.1137, 0.2235, 1)
+antialiased = true
+polygon = PackedVector2Array(0, 283, 107, 299, 165, 286, 221, 295, 257, 309, 312, 305, 352, 311, 356, 328, 397, 346, 405, 364, 454, 375, 390, 382, 344, 396, 285, 404, 217, 433, 0, 460)
+
+[node name="Slate" type="Polygon2D" parent="Bluff"]
+color = Color(0.2118, 0.2667, 0.4078, 1)
+antialiased = true
+polygon = PackedVector2Array(219, 303, 351, 311, 356, 328, 339, 346, 341, 326, 303, 325, 296, 347, 244, 358)
+
+[node name="RockFace" type="Polygon2D" parent="Bluff"]
+color = Color(0.1529, 0.2, 0.3294, 1)
+antialiased = true
+polygon = PackedVector2Array(356, 328, 397, 346, 404, 364, 454, 375, 396, 371, 376, 379, 383, 357, 362, 363, 336, 380, 346, 350)
+
+[node name="Rim" type="Polygon2D" parent="Bluff"]
+color = Color(0.8745, 0.5098, 0.4392, 1)
+antialiased = true
+polygon = PackedVector2Array(182, 293, 225, 293, 252, 304, 319, 304, 352, 311, 274, 312, 237, 306)
+
+[node name="Beacon" type="Node2D" parent="."]
+position = Vector2(280, 164)
+
+[node name="Beam" type="Polygon2D" parent="Beacon"]
+color = Color(1, 1, 1, 1)
+antialiased = true
+polygon = PackedVector2Array(6, -6, 690, -102, 690, 130, 6, 6)
+vertex_colors = PackedColorArray(1, 0.8863, 0.549, 0.75, 1, 0.8863, 0.549, 0, 1, 0.8863, 0.549, 0, 1, 0.8863, 0.549, 0.75)
+
+[node name="Tower" type="Polygon2D" parent="Beacon"]
+color = Color(1, 0.9294, 0.8157, 1)
+antialiased = true
+polygon = PackedVector2Array(-20, 19, 20, 19, 35, 142, -35, 142)
+
+[node name="UpperStripe" type="Polygon2D" parent="Beacon"]
+color = Color(0.902, 0.3176, 0.298, 1)
+antialiased = true
+polygon = PackedVector2Array(-22, 36, 22, 36, 25, 61, -25, 61)
+
+[node name="LowerStripe" type="Polygon2D" parent="Beacon"]
+color = Color(0.902, 0.3176, 0.298, 1)
+antialiased = true
+polygon = PackedVector2Array(-28, 87, 28, 87, 31, 112, -31, 112)
+
+[node name="Shade" type="Polygon2D" parent="Beacon"]
+color = Color(0.0902, 0.1333, 0.2784, 0.5)
+antialiased = true
+polygon = PackedVector2Array(-20, 19, 20, 19, 4, 36, 4, 142, -35, 142)
+
+[node name="Door" type="Polygon2D" parent="Beacon"]
+color = Color(0.0863, 0.1294, 0.2392, 1)
+antialiased = true
+polygon = PackedVector2Array(-8, 142, -8, 123, -4, 120, 4, 120, 8, 123, 8, 142)
+
+[node name="Window" type="Polygon2D" parent="Beacon"]
+color = Color(0.1255, 0.2039, 0.349, 1)
+antialiased = true
+polygon = PackedVector2Array(-4, 70, 4, 70, 4, 80, -4, 80)
+
+[node name="Foundation" type="Polygon2D" parent="Beacon"]
+color = Color(0.0706, 0.1098, 0.2118, 1)
+antialiased = true
+polygon = PackedVector2Array(-40, 142, 40, 142, 42, 149, -42, 149)
+
+[node name="Balcony" type="Polygon2D" parent="Beacon"]
+color = Color(0.0824, 0.1333, 0.2667, 1)
+antialiased = true
+polygon = PackedVector2Array(-30, 13, 30, 13, 30, 18, 22, 22, -22, 22, -30, 18)
+
+[node name="Railing" type="Line2D" parent="Beacon"]
+points = PackedVector2Array(-28, 14, -28, 3, 28, 3, 28, 14)
+width = 2
+default_color = Color(0.0824, 0.1333, 0.2667, 1)
+antialiased = true
+
+[node name="Lantern" type="Polygon2D" parent="Beacon"]
+color = Color(1, 0.7373, 0.3725, 1)
+antialiased = true
+polygon = PackedVector2Array(-16, -12, 16, -12, 16, 13, -16, 13)
+
+[node name="Lamp" type="Polygon2D" parent="Beacon"]
+color = Color(1, 0.9725, 0.7804, 1)
+antialiased = true
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 12, -10, 12)
+
+[node name="Supports" type="Line2D" parent="Beacon"]
+points = PackedVector2Array(-16, 13, -16, -12, 16, -12, 16, 13)
+width = 4
+default_color = Color(0.0902, 0.1333, 0.2392, 1)
+antialiased = true
+
+[node name="Finial" type="Line2D" parent="Beacon"]
+points = PackedVector2Array(0, -24, 0, -38)
+width = 3
+default_color = Color(0.0902, 0.1333, 0.2392, 1)
+antialiased = true
+
+[node name="Roof" type="Polygon2D" parent="Beacon"]
+color = Color(0.1137, 0.1569, 0.2745, 1)
+antialiased = true
+polygon = PackedVector2Array(-24, -10, -24, -14, 0, -31, 24, -14, 24, -10)
+
+[node name="Copper" type="Polygon2D" parent="Beacon"]
+color = Color(0.9059, 0.3686, 0.3137, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -31, 24, -14, 0, -14)
+
+[node name="Light" type="Sprite2D" parent="Beacon"]
+position = Vector2(1, 0)
+texture = SubResource("GradientTexture2D_Glow")
+scale = Vector2(0.46, 0.46)
+
+[node name="Shore" type="Node2D" parent="."]
+
+[node name="Shoreline" type="Polygon2D" parent="Shore"]
+color = Color(0.0431, 0.0784, 0.1765, 1)
+antialiased = true
+polygon = PackedVector2Array(0, 341, 58, 359, 97, 362, 156, 390, 193, 393, 238, 410, 262, 431, 331, 445, 387, 474, 421, 475, 484, 507, 562, 513, 604, 540, 0, 540)
+
+[node name="Breakwater" type="Polygon2D" parent="Shore"]
+color = Color(0.0431, 0.0784, 0.1765, 1)
+antialiased = true
+polygon = PackedVector2Array(692, 540, 730, 512, 804, 502, 853, 470, 917, 460, 960, 433, 960, 540)
+
+[node name="Pine" type="Polygon2D" parent="Shore"]
+position = Vector2(66, 385)
+color = Color(0.0431, 0.0784, 0.1765, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -213.9, 26.4, -136.8, 13.8, -141.4, 40.3, -90.8, 21.8, -95.4, 55.2, -39.1, 6.9, -47.1, 6.9, 0, -6.9, 0, -6.9, -47.1, -55.2, -39.1, -21.8, -95.4, -40.3, -90.8, -13.8, -141.4, -26.4, -136.8)
+
+[node name="Spruce" type="Polygon2D" parent="Shore"]
+position = Vector2(140, 423)
+color = Color(0.0431, 0.0784, 0.1765, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -150.7, 18.6, -96.4, 9.7, -99.6, 28.4, -64, 15.4, -67.2, 38.9, -27.5, 4.9, -33.2, 4.9, 0, -4.9, 0, -4.9, -33.2, -38.9, -27.5, -15.4, -67.2, -28.4, -64, -9.7, -99.6, -18.6, -96.4)
+
+[node name="Fir" type="Polygon2D" parent="Shore"]
+position = Vector2(25, 373)
+color = Color(0.0431, 0.0784, 0.1765, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -133.9, 16.6, -85.7, 8.6, -88.6, 25.2, -56.9, 13.7, -59.8, 34.6, -24.5, 4.3, -29.5, 4.3, 0, -4.3, 0, -4.3, -29.5, -34.6, -24.5, -13.7, -59.8, -25.2, -56.9, -8.6, -88.6, -16.6, -85.7)
+
+[node name="Sapling" type="Polygon2D" parent="Shore"]
+position = Vector2(184, 430)
+color = Color(0.0431, 0.0784, 0.1765, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -94.9, 11.7, -60.7, 6.1, -62.7, 17.9, -40.3, 9.7, -42.3, 24.5, -17.3, 3.1, -20.9, 3.1, 0, -3.1, 0, -3.1, -20.9, -24.5, -17.3, -9.7, -42.3, -17.9, -40.3, -6.1, -62.7, -11.7, -60.7)
+
+[node name="Cedar" type="Polygon2D" parent="Shore"]
+position = Vector2(933, 486)
+color = Color(0.0431, 0.0784, 0.1765, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -145.1, 17.9, -92.8, 9.4, -95.9, 27.3, -61.6, 14.8, -64.7, 37.4, -26.5, 4.7, -32, 4.7, 0, -4.7, 0, -4.7, -32, -37.4, -26.5, -14.8, -64.7, -27.3, -61.6, -9.4, -95.9, -17.9, -92.8)
+
+[node name="PitchPine" type="Polygon2D" parent="Shore"]
+position = Vector2(884, 493)
+color = Color(0.0431, 0.0784, 0.1765, 1)
+antialiased = true
+polygon = PackedVector2Array(0, -83.7, 10.3, -53.6, 5.4, -55.4, 15.8, -35.6, 8.6, -37.4, 21.6, -15.3, 2.7, -18.4, 2.7, 0, -2.7, 0, -2.7, -18.4, -21.6, -15.3, -8.6, -37.4, -15.8, -35.6, -5.4, -55.4, -10.3, -53.6)

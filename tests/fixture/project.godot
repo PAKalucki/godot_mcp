@@ -1,0 +1,14 @@
+config_version=5
+
+[application]
+
+config/name="Godot MCP Fixture"
+run/main_scene="res://main.tscn"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_mcp/plugin.cfg", "res://addons/fixture_driver/plugin.cfg")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
